@@ -48,7 +48,7 @@ glib-compile-schemas "$build_dir/schemas"
 
 echo "######## Create $archive ########"
 rm -f "$archive"
-(cd "$build_dir" && zip -r "../$archive" .)
+(cd "$build_dir" && zip -r "../$archive" . -x "schemas/gschemas.compiled")
 
 echo "######## Build contents ########"
-tree "$build_dir"
+unzip -Z1 "$archive" | tree --fromfile
